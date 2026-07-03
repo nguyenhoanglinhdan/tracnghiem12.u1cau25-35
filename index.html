@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Trắc Nghiệm Tiếng Anh Có Chấm Điểm - V2</title>
+    <style>
+        :root {
+            --primary-color: #2b6cb0;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --success-color: #38a169;
+            --error-color: #e53e3e;
+            --border-color: #e2e8f0;
+            --accent-color: #3182ce;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            font-size: 26px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .question-block {
+            margin-bottom: 25px;
+            padding: 22px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background-color: #fff;
+            transition: all 0.2s ease;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #1a202c;
+        }
+
+        .options-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 18px;
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 15px;
+        }
+
+        .option-label:hover {
+            background-color: #edf2f7;
+            border-color: #cbd5e0;
+        }
+
+        .option-label input {
+            margin-right: 12px;
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+        }
+
+        .selected-option {
+            background-color: #ebf8ff !important;
+            border-color: #63b3ed !important;
+            font-weight: 600;
+            color: #2b6cb0;
+        }
+
+        .correct-answer {
+            background-color: #c6f6d5 !important;
+            border-color: var(--success-color) !important;
+            color: #22543d !important;
+            font-weight: 600;
+        }
+
+        .wrong-answer {
+            background-color: #fed7d7 !important;
+            border-color: var(--error-color) !important;
+            color: #742a2a !important;
+        }
+
+        .explanation {
+            margin-top: 18px;
+            padding: 15px;
+            background-color: #f7fafc;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 0 8px 8px 0;
+            display: none;
+            font-size: 14.5px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .correct-block {
+            border-color: var(--success-color) !important;
+            background-color: #f0fff4;
+        }
+
+        .wrong-block {
+            border-color: var(--error-color) !important;
+            background-color: #fff5f5;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        button {
+            padding: 13px 32px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #2b5a9e;
+        }
+
+        .btn-reset {
+            background-color: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-reset:hover {
+            background-color: #cbd5e0;
+        }
+
+        #result-box {
+            display: none;
+            text-align: center;
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #ebf8ff;
+            border: 2px dashed #90cdf4;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bài Tập Trắc Nghiệm Từ Vựng Tiếng Anh</h1>
+    <div class="subtitle">Chọn đáp án thích hợp nhất, sau đó bấm Nộp Bài để tự động chấm điểm và xem giải thích</div>
+    
+    <form id="quiz-form">
+        <!-- Câu 35 -->
+        <div class="question-block" id="q35" data-correct="B">
+            <div class="question-text">Câu 35. The ___________ of booking tickets in advance is that you get better seats.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans35" value="A"> A. achievement</label>
+                <label class="option-label"><input type="radio" name="ans35" value="B"> B. advantage</label>
+                <label class="option-label"><input type="radio" name="ans35" value="C"> C. surplus</label>
+                <label class="option-label"><input type="radio" name="ans35" value="D"> D. density</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: B. advantage</strong><br>
+                <em>Dịch câu:</em> Lợi thế của việc đặt vé trước là bạn sẽ có được chỗ ngồi tốt hơn.<br>
+                <strong>Giải nghĩa các phương án khác:</strong>
+                <ul>
+                    <li>A. achievement: thành tích</li>
+                    <li>C. surplus: thặng dư</li>
+                    <li>D. density: mật độ</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Câu 36 -->
+        <div class="question-block" id="q36" data-correct="D">
+            <div class="question-text">Câu 36. The meeting needs to finish by 5, so we'd better __________.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans36" value="A"> A. take on</label>
+                <label class="option-label"><input type="radio" name="ans36" value="B"> B. put on</label>
+                <label class="option-label"><input type="radio" name="ans36" value="C"> C. hang on</label>
+                <label class="option-label"><input type="radio" name="ans36" value="D"> D. crack on</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: D. crack on</strong><br>
+                <em>Dịch câu:</em> Cuộc họp cần kết thúc trước 5 giờ, vì vậy tốt hơn chúng ta nên tiếp tục.<br>
+                <em>Giải thích:</em> Cụm từ <strong>crack on</strong> có nghĩa là tiếp tục làm việc gì đó một cách khẩn trương. Các từ còn lại không hợp ngữ cảnh (take on: đảm nhận; put on: mặc đồ; hang on: chờ chút).
+            </div>
+        </div>
+
+        <!-- Câu 37 -->
+        <div class="question-block" id="q37" data-correct="C">
+            <div class="question-text">Câu 37. My friends joke that I'm a kind of walking encyclopaedia because I can answer their questions about well-known historical ___________ such as Tran Hung Dao or Abraham Lincoln, and even influential composers like Beethoven or Mozart.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans37" value="A"> A. faculty</label>
+                <label class="option-label"><input type="radio" name="ans37" value="B"> B. feast</label>
+                <label class="option-label"><input type="radio" name="ans37" value="C"> C. figures</label>
+                <label class="option-label"><input type="radio" name="ans37" value="D"> D. features</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: C. figures</strong><br>
+                <em>Dịch câu:</em> Bạn bè đùa rằng tôi là một bộ bách khoa toàn thư biết đi vì tôi có thể trả lời những câu hỏi của họ về những nhân vật lịch sử nổi tiếng như Trần Hưng Đạo hay Abraham Lincoln, và thậm chí cả những nhà soạn nhạc có ảnh hưởng như Beethoven hay Mozart.<br>
+                <strong>Giải nghĩa các phương án khác:</strong>
+                <ul>
+                    <li>A. faculty: khoa (trong trường đại học), năng lực</li>
+                    <li>B. feast: ngày lễ hội, bữa tiệc</li>
+                    <li>D. features: đặc trưng, đặc điểm</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Câu 38 -->
+        <div class="question-block" id="q38" data-correct="C">
+            <div class="question-text">Câu 38. No one can deny his hard work and __________to the club.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans38" value="A"> A. acupuncture</label>
+                <label class="option-label"><input type="radio" name="ans38" value="B"> B. reputation</label>
+                <label class="option-label"><input type="radio" name="ans38" value="C"> C. dedication</label>
+                <label class="option-label"><input type="radio" name="ans38" value="D"> D. prescription</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: C. dedication</strong><br>
+                <em>Dịch câu:</em> Không ai có thể phủ nhận sự chăm chỉ và sự cống hiến của anh ấy với câu lạc bộ.<br>
+                <strong>Giải nghĩa các phương án khác:</strong>
+                <ul>
+                    <li>A. acupuncture: châm cứu</li>
+                    <li>B. reputation: danh tiếng, uy tín</li>
+                    <li>D. prescription: đơn thuốc</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Câu 39 -->
+        <div class="question-block" id="q39" data-correct="A">
+            <div class="question-text">Câu 39. Nguyen Trai had a ___________ career as a skilled strategist and prominent scholar.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans39" value="A"> A. distinguished</label>
+                <label class="option-label"><input type="radio" name="ans39" value="B"> B. attractive</label>
+                <label class="option-label"><input type="radio" name="ans39" value="C"> C. smart</label>
+                <label class="option-label"><input type="radio" name="ans39" value="D"> D. judicious</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: A. distinguished</strong><br>
+                <em>Dịch câu:</em> Nguyễn Trãi có một sự nghiệp xuất sắc, lỗi lạc với tư cách là một chiến lược gia tài ba và một học giả lỗi lạc.<br>
+                <strong>Giải nghĩa các phương án khác:</strong>
+                <ul>
+                    <li>B. attractive: hấp dẫn, lôi cuốn</li>
+                    <li>C. smart: thông minh</li>
+                    <li>D. judicious: sáng suốt, khôn ngoan</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Câu 40 -->
+        <div class="question-block" id="q40" data-correct="B">
+            <div class="question-text">Câu 40. Larry kept his _________ hidden until 2006, when he was diagnosed with cancer, which later claimed his life.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans40" value="A"> A. contribution</label>
+                <label class="option-label"><input type="radio" name="ans40" value="B"> B. identity</label>
+                <label class="option-label"><input type="radio" name="ans40" value="C"> C. fame</label>
+                <label class="option-label"><input type="radio" name="ans40" value="D"> D. image</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: B. identity</strong><br>
+                <em>Dịch câu:</em> Larry đã giấu danh tính của mình cho đến năm 2006, khi ông được chẩn đoán mắc bệnh ung thư, căn bệnh sau đó đã cướp đi mạng sống của ông.<br>
+                <strong>Giải nghĩa các phương án khác:</strong>
+                <ul>
+                    <li>A. contribution: sự đóng góp</li>
+                    <li>C. fame: sự nổi tiếng, danh vọng</li>
+                    <li>D. image: hình ảnh</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Câu 41 -->
+        <div class="question-block" id="q41" data-correct="C">
+            <div class="question-text">Câu 41. For over 26 years, Larry handed out thousands of dollars every Christmas to ___________ in public places - without ever revealing his identity.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans41" value="A"> A. the old</label>
+                <label class="option-label"><input type="radio" name="ans41" value="B"> B. the rich</label>
+                <label class="option-label"><input type="radio" name="ans41" value="C"> C. the needy</label>
+                <label class="option-label"><input type="radio" name="ans41" value="D"> D. the young</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: C. the needy</strong><br>
+                <em>Dịch câu:</em> Trong hơn 26 năm, Larry đã trao hàng nghìn đô la vào mỗi dịp Giáng sinh cho người nghèo khó ở những nơi công cộng - mà không bao giờ tiết lộ danh tính của mình.<br>
+                <strong>Giải nghĩa các phương án khác:</strong>
+                <ul>
+                    <li>A. the old: người già</li>
+                    <li>B. the rich: người giàu</li>
+                    <li>D. the young: người trẻ</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Câu 42 -->
+        <div class="question-block" id="q42" data-correct="D">
+            <div class="question-text">Câu 42. As soon Thuy started high school in 2003, she was __________with bone cancer and doctors decided to amputate her leg to save her life.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans42" value="A"> A. examined</label>
+                <label class="option-label"><input type="radio" name="ans42" value="B"> B. controlled</label>
+                <label class="option-label"><input type="radio" name="ans42" value="C"> C. operated</label>
+                <label class="option-label"><input type="radio" name="ans42" value="D"> D. diagnosed</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: D. diagnosed</strong><br>
+                <em>Dịch câu:</em> Ngay khi Thủy bắt đầu học trung học vào năm 2003, cô ấy đã bị chẩn đoán mắc bệnh ung thư xương và các bác sĩ đã quyết định cắt bỏ chân của cô ấy để cứu sống cô ấy.<br>
+                <em>Cấu trúc:</em> <strong>be diagnosed with + tên bệnh</strong>: được chẩn đoán mắc bệnh gì.
+            </div>
+        </div>
+
+        <!-- Câu 43 -->
+        <div class="question-block" id="q43" data-correct="C">
+            <div class="question-text">Câu 43. Thuy’s dream was to __________a fund to help young cancer patients.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans43" value="A"> A. infect</label>
+                <label class="option-label"><input type="radio" name="ans43" value="B"> B. destroy</label>
+                <label class="option-label"><input type="radio" name="ans43" value="C"> C. initiate</label>
+                <label class="option-label"><input type="radio" name="ans43" value="D"> D. defend</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: C. initiate</strong><br>
+                <em>Dịch câu:</em> Ước mơ của Thủy là khởi xướng/bắt đầu một quỹ để giúp đỡ các bệnh nhân ung thư trẻ tuổi.<br>
+                <strong>Giải nghĩa các phương án khác:</strong>
+                <ul>
+                    <li>A. infect: lây nhiễm</li>
+                    <li>B. destroy: phá hủy, tiêu diệt</li>
+                    <li>D. defend: phòng vệ, bảo vệ</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Câu 44 -->
+        <div class="question-block" id="q44" data-correct="A">
+            <div class="question-text">Câu 44. Thuy's ____________ work was welcomed and supported by the community.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans44" value="A"> A. meaningful</label>
+                <label class="option-label"><input type="radio" name="ans44" value="B"> B. valuable</label>
+                <label class="option-label"><input type="radio" name="ans44" value="C"> C. hilarious</label>
+                <label class="option-label"><input type="radio" name="ans44" value="D"> D. wealthy</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: A. meaningful</strong><br>
+                <em>Dịch câu:</em> Việc làm có ý nghĩa của Thủy được cộng đồng hoan nghênh và ủng hộ.<br>
+                <strong>Giải nghĩa các phương án khác:</strong>
+                <ul>
+                    <li>B. valuable: có giá trị cao</li>
+                    <li>C. hilarious: vui nhộn, hài hước</li>
+                    <li>D. wealthy: giàu có</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Câu 45 -->
+        <div class="question-block" id="q45" data-correct="B">
+            <div class="question-text">Câu 45. The Tuoi Tre has continued to hold annual __________to support her programme.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans45" value="A"> A. trips</label>
+                <label class="option-label"><input type="radio" name="ans45" value="B"> B. events</label>
+                <label class="option-label"><input type="radio" name="ans45" value="C"> C. treks</label>
+                <label class="option-label"><input type="radio" name="ans45" value="D"> D. picnics</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: B. events</strong><br>
+                <em>Dịch câu:</em> Báo Tuổi Trẻ vẫn tiếp tục tổ chức các sự kiện hàng năm để hỗ trợ chương trình của cô ấy.<br>
+                <strong>Giải nghĩa các phương án khác:</strong>
+                <ul>
+                    <li>A. trips: chuyến đi ngắn</li>
+                    <li>C. treks: chuyến đi bộ vất vả</li>
+                    <li>D. picnics: dã ngoại</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Câu 46 -->
+        <div class="question-block" id="q46" data-correct="C">
+            <div class="question-text">Câu 46. They had to ___________ his foot to free him from the wreckage.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans46" value="A"> A. shorten</label>
+                <label class="option-label"><input type="radio" name="ans46" value="B"> B. minimize</label>
+                <label class="option-label"><input type="radio" name="ans46" value="C"> C. amputate</label>
+                <label class="option-label"><input type="radio" name="ans46" value="D"> D. widen</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: C. amputate</strong><br>
+                <em>Dịch câu:</em> Họ phải cắt cụt chân của anh ấy để giải thoát anh ấy khỏi đống đổ nát.<br>
+                <em>Ghi nhớ:</em> <strong>amputate</strong> chỉ việc phẫu thuật cắt bỏ một phần tay hoặc chân bị thương nặng.
+            </div>
+        </div>
+
+        <!-- Câu 47 -->
+        <div class="question-block" id="q47" data-correct="D">
+            <div class="question-text">Câu 47. Tommy’s global success book 11 has a national __________for its quality.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans47" value="A"> A. image</label>
+                <label class="option-label"><input type="radio" name="ans47" value="B"> B. product</label>
+                <label class="option-label"><input type="radio" name="ans47" value="C"> C. benefit</label>
+                <label class="option-label"><input type="radio" name="ans47" value="D"> D. reputation</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: D. reputation</strong><br>
+                <em>Dịch câu:</em> Cuốn sách Global Success 11 của Tommy có danh tiếng trên toàn quốc về mặt chất lượng.<br>
+                <em>Cấu trúc:</em> <strong>have a reputation for something</strong>: có tiếng tăm, uy tín về điều gì.
+            </div>
+        </div>
+
+        <!-- Câu 48 -->
+        <div class="question-block" id="q48" data-correct="A">
+            <div class="question-text">Câu 48. Unfortunately, Dang Thuy Tram was killed by the enemy while she was doing her ________ in the jungle in Quang Ngai Province.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans48" value="A"> A. duty</label>
+                <label class="option-label"><input type="radio" name="ans48" value="B"> B. profession</label>
+                <label class="option-label"><input type="radio" name="ans48" value="C"> C. experiment</label>
+                <label class="option-label"><input type="radio" name="ans48" value="D"> D. calmness</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: A. duty</strong><br>
+                <em>Dịch câu:</em> Thật không may, Đặng Thùy Trâm đã bị kẻ thù giết hại khi cô đang làm nhiệm vụ/nghĩa vụ của mình trong rừng sâu tỉnh Quảng Ngãi.<br>
+                <em>Cụm từ:</em> <strong>do one's duty</strong>: làm, thực hiện nhiệm vụ, nghĩa vụ.
+            </div>
+        </div>
+
+        <!-- Câu 49 -->
+        <div class="question-block" id="q49" data-correct="B">
+            <div class="question-text">Câu 49. In 1971, Jobs met Steve Wozniak, who was five years older than him, but they ________ their love of electronics.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans49" value="A"> A. went over</label>
+                <label class="option-label"><input type="radio" name="ans49" value="B"> B. bonded over</label>
+                <label class="option-label"><input type="radio" name="ans49" value="C"> C. handed over</label>
+                <label class="option-label"><input type="radio" name="ans49" value="D"> D. came over</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: B. bonded over</strong><br>
+                <em>Dịch câu:</em> Năm 1971, Jobs gặp Steve Wozniak, người lớn hơn ông 5 tuổi, nhưng họ thân thiết với nhau nhờ niềm đam mê chung về đồ điện tử.<br>
+                <em>Giải thích:</em> <strong>bond over sth</strong> nghĩa là trở nên gắn bó, thân thiết với ai nhờ một sở thích chung.
+            </div>
+        </div>
+
+        <!-- Câu 50 -->
+        <div class="question-block" id="q50" data-correct="A">
+            <div class="question-text">Câu 50. Apple products were not only designed to be __________ technology, but also to be stylish and easy to use.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans50" value="A"> A. cutting-edge</label>
+                <label class="option-label"><input type="radio" name="ans50" value="B"> B. weather-beaten</label>
+                <label class="option-label"><input type="radio" name="ans50" value="C"> C. high-spirited</label>
+                <label class="option-label"><input type="radio" name="ans50" value="D"> D. widely-recognized</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: A. cutting-edge</strong><br>
+                <em>Dịch câu:</em> Các sản phẩm của Apple không chỉ được thiết kế theo công nghệ tiên tiến, hiện đại nhất mà còn rất phong cách và dễ sử dụng.<br>
+                <strong>Giải nghĩa các phương án khác:</strong>
+                <ul>
+                    <li>B. weather-beaten: dày dạn sương gió</li>
+                    <li>C. high-spirited: hăng hái, dũng cảm</li>
+                    <li>D. widely-recognized: được công nhận rộng rãi</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Câu 51 -->
+        <div class="question-block" id="q51" data-correct="A">
+            <div class="question-text">Câu 51. The queen of ancient Egypt was most famous for her __________ and beauty.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans51" value="A"> A. determination</label>
+                <label class="option-label"><input type="radio" name="ans51" value="B"> B. passion</label>
+                <label class="option-label"><input type="radio" name="ans51" value="C"> C. interest</label>
+                <label class="option-label"><input type="radio" name="ans51" value="D"> D. hobby</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: A. determination</strong><br>
+                <em>Dịch câu:</em> Nữ hoàng Ai Cập cổ đại nổi tiếng nhất vì sự quyết đoán/kiên định và sắc đẹp của mình.<br>
+                <strong>Giải nghĩa các phương án khác:</strong>
+                <ul>
+                    <li>B. passion: niềm đam mê</li>
+                    <li>C. interest: sự quan tâm, thích thú</li>
+                    <li>D. hobby: sở thích cá nhân</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Câu 52 -->
+        <div class="question-block" id="q52" data-correct="D">
+            <div class="question-text">Câu 52. Elizabeth 1 __________ the powerful Spanish Navy in 1588 and encouraged the development of the arts.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans52" value="A"> A. invaded</label>
+                <label class="option-label"><input type="radio" name="ans52" value="B"> B. adopted</label>
+                <label class="option-label"><input type="radio" name="ans52" value="C"> C. operated</label>
+                <label class="option-label"><input type="radio" name="ans52" value="D"> D. defeated</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: D. defeated</strong><br>
+                <em>Dịch câu:</em> Nữ hoàng Elizabeth I đã đánh bại Hạm đội Hải quân Tây Ban Nha hùng mạnh vào năm 1588 và khuyến khích sự phát triển của nghệ thuật.<br>
+                <strong>Giải nghĩa các phương án khác:</strong>
+                <ul>
+                    <li>A. invaded: xâm lược, xâm chiếm</li>
+                    <li>B. adopted: nhận nuôi, thông qua đạo luật</li>
+                    <li>C. operated: vận hành, phẫu thuật</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Câu 53 -->
+        <div class="question-block" id="q53" data-correct="B">
+            <div class="question-text">Câu 53. It took a lot of patience and ___________ for all sides to reach an agreement.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans53" value="A"> A. selection</label>
+                <label class="option-label"><input type="radio" name="ans53" value="B"> B. perseverance</label>
+                <label class="option-label"><input type="radio" name="ans53" value="C"> C. election</label>
+                <label class="option-label"><input type="radio" name="ans53" value="D"> D. collection</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: B. perseverance</strong><br>
+                <em>Dịch câu:</em> Phải mất rất nhiều sự kiên nhẫn và lòng kiên trì để tất cả các bên có thể đi đến một thỏa thuận chung.<br>
+                <strong>Giải nghĩa các phương án khác:</strong>
+                <ul>
+                    <li>A. selection: sự lựa chọn, sự tuyển chọn</li>
+                    <li>C. election: cuộc bầu cử</li>
+                    <li>D. collection: bộ sưu tập</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Câu 54 -->
+        <div class="question-block" id="q54" data-correct="D">
+            <div class="question-text">Câu 54. She suffered a good deal of __________ in her life over the years because of having no love from her parents.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans54" value="A"> A. humiliation</label>
+                <label class="option-label"><input type="radio" name="ans54" value="B"> B. effection</label>
+                <label class="option-label"><input type="radio" name="ans54" value="C"> C. temptation</label>
+                <label class="option-label"><input type="radio" name="ans54" value="D"> D. misfortune</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: D. misfortune</strong><br>
+                <em>Dịch câu:</em> Cô ấy đã phải chịu đựng rất nhiều bất hạnh trong cuộc sống suốt những năm qua vì không nhận được tình yêu thương từ cha mẹ.<br>
+                <strong>Giải nghĩa các phương án khác:</strong>
+                <ul>
+                    <li>A. humiliation: sự sỉ nhục, bẽ mặt</li>
+                    <li>B. effection: (Sai chính tả, đúng là Affection: tình cảm yêu mến)</li>
+                    <li>C. temptation: sự cám dỗ</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Câu 55 -->
+        <div class="question-block" id="q55" data-correct="A">
+            <div class="question-text">Câu 55. By making computers smaller, cheaper and __________ to everyday users, their company became a huge success and sales quickly increased.</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="ans55" value="A"> A. accessible</label>
+                <label class="option-label"><input type="radio" name="ans55" value="B"> B. stunning</label>
+                <label class="option-label"><input type="radio" name="ans55" value="C"> C. exorbitant</label>
+                <label class="option-label"><input type="radio" name="ans55" value="D"> D. influential</label>
+            </div>
+            <div class="explanation">
+                <strong>Đáp án đúng: A. accessible</strong><br>
+                <em>Dịch câu:</em> Bằng cách làm cho máy tính nhỏ hơn, rẻ hơn và dễ tiếp cận hơn đối với người dùng hàng ngày, công ty của họ đã đạt được thành công vang dội và doanh số bán hàng tăng lên nhanh chóng.<br>
+                <em>Tính từ:</em> <strong>accessible to someone</strong>: có thể tiếp cận được, dễ dàng cho ai đó sử dụng hoặc mua được.
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="button" class="btn-submit" onclick="checkAnswers()">Nộp bài / Check Answers</button>
+            <button type="button" class="btn-reset" onclick="resetQuiz()">Làm lại bài</button>
+        </div>
+    </form>
+
+    <div id="result-box"></div>
+</div>
+
+<script>
+    document.querySelectorAll('.option-label input').forEach(input => {
+        input.addEventListener('change', function() {
+            const name = this.getAttribute('name');
+            document.querySelectorAll(`input[name="${name}"]`).forEach(radio => {
+                radio.parentElement.classList.remove('selected-option');
+            });
+            if (this.checked) {
+                this.parentElement.classList.add('selected-option');
+            }
+        });
+    });
+
+    function checkAnswers() {
+        const blocks = document.querySelectorAll('.question-block');
+        let score = 0;
+        let total = blocks.length;
+
+        blocks.forEach(block => {
+            const correctAns = block.getAttribute('data-correct');
+            const qName = block.querySelector('input').getAttribute('name');
+            const selectedInput = block.querySelector(`input[name="${qName}"]:checked`);
+            
+            block.classList.remove('correct-block', 'wrong-block');
+            block.querySelectorAll('.option-label').forEach(label => {
+                label.classList.remove('correct-answer', 'wrong-answer');
+            });
+
+            const exp = block.querySelector('.explanation');
+            exp.style.display = 'block';
+
+            if (selectedInput) {
+                const userAns = selectedInput.value;
+                if (userAns === correctAns) {
+                    score++;
+                    block.classList.add('correct-block');
+                    selectedInput.parentElement.classList.add('correct-answer');
+                } else {
+                    block.classList.add('wrong-block');
+                    selectedInput.parentElement.classList.add('wrong-answer');
+                    
+                    block.querySelectorAll('.option-label').forEach(label => {
+                        if (label.innerText.trim().startsWith(correctAns)) {
+                            label.classList.add('correct-answer');
+                        }
+                    });
+                }
+            } else {
+                block.classList.add('wrong-block');
+                block.querySelectorAll('.option-label').forEach(label => {
+                    if (label.innerText.trim().startsWith(correctAns)) {
+                        label.classList.add('correct-answer');
+                    }
+                });
+            }
+        });
+
+        const resultBox = document.getElementById('result-box');
+        resultBox.style.display = 'block';
+        const finalGrade = ((score / total) * 10).toFixed(2);
+        resultBox.innerHTML = `Kết quả: Đúng ${score} / ${total} câu. Đạt điểm số: ${finalGrade} / 10`;
+        
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+        document.getElementById('quiz-form').reset();
+        
+        const blocks = document.querySelectorAll('.question-block');
+        blocks.forEach(block => {
+            block.classList.remove('correct-block', 'wrong-block');
+            block.querySelector('.explanation').style.display = 'none';
+            block.querySelectorAll('.option-label').forEach(label => {
+                label.classList.remove('selected-option', 'correct-answer', 'wrong-answer');
+            });
+        });
+
+        const resultBox = document.getElementById('result-box');
+        resultBox.style.display = 'none';
+        resultBox.innerHTML = '';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
